@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Butwinick Injury Law | Minnesota Personal Injury Lawyer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: #222; background: #fff; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Variables ── */
+    :root {
+      --primary: #1a2744;
+      --accent:  #c8a04a;
+      --accent-dark: #a8832d;
+      --light-bg: #f4f6fa;
+      --dark-bg:  #0d1a2e;
+      --white: #ffffff;
+      --text-muted: #666;
+      --radius: 4px;
+      --max-w: 1200px;
+    }
+
+    /* ── Utilities ── */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .btn-accent { background: var(--accent); color: var(--white); border: 2px solid var(--accent); }
+    .btn-accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid var(--white); }
+    .btn-outline:hover { background: var(--white); color: var(--primary); }
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    /* ── Top Bar ── */
+    .top-bar {
+      background: var(--primary);
+      padding: 8px 0;
+      text-align: right;
+    }
+    .top-bar .container { display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
+    .top-bar a {
+      color: var(--white);
+      font-size: 13px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      letter-spacing: .5px;
+    }
+    .top-bar .phone {
+      background: var(--accent);
+      padding: 6px 16px;
+      border-radius: var(--radius);
+      font-size: 14px;
+    }
+
+    /* ── Nav ── */
+    .navbar {
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(0,0,0,.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+    .navbar .logo img { height: 56px; width: auto; }
+    .navbar nav { display: flex; gap: 6px; }
+    .navbar nav a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      color: var(--primary);
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      transition: color .2s, background .2s;
+    }
+    .navbar nav a:hover { color: var(--accent); background: var(--light-bg); }
+    .navbar .nav-cta { background: var(--accent); color: var(--white) !important; padding: 10px 20px !important; }
+    .navbar .nav-cta:hover { background: var(--accent-dark) !important; }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://imagestorage.kinsta.cloud/wp-content/uploads/2026/06/close-up-justice-statue-scaled.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10,20,50,.88) 50%, rgba(10,20,50,.4) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      padding: 80px 0;
+    }
+    .hero-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 16px;
+      color: rgba(255,255,255,.85);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 500px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-phone {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-phone svg { color: var(--accent); }
+
+    /* ── Accolades Bar ── */
+    .accolades {
+      background: var(--primary);
+      padding: 28px 0;
+    }
+    .accolades .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .accolades img {
+      height: 56px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      opacity: .8;
+      transition: opacity .2s;
+    }
+    .accolades img:hover { opacity: 1; }
+
+    /* ── Two-Column About ── */
+    .about { padding: 96px 0; background: var(--white); }
+    .about .container { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .about-img { border-radius: 4px; overflow: hidden; position: relative; }
+    .about-img img { width: 100%; height: 520px; object-fit: cover; }
+    .about-img::before {
+      content: '';
+      position: absolute;
+      top: -12px; left: -12px;
+      width: 60%; height: 60%;
+      border: 4px solid var(--accent);
+      z-index: -1;
+      border-radius: 4px;
+    }
+    .about-text .section-title { font-size: clamp(24px, 3vw, 36px); color: var(--primary); margin-bottom: 8px; }
+    .about-text h3 { font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; }
+    .about-text p { font-size: 15px; line-height: 1.85; color: #444; margin-bottom: 20px; }
+    .about-text .btn { margin-top: 8px; background: var(--primary); color: var(--white); border: 2px solid var(--primary); }
+    .about-text .btn:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* ── Practice Areas ── */
+    .practice { padding: 96px 0; background: var(--light-bg); }
+    .practice .section-header { text-align: center; margin-bottom: 56px; }
+    .practice .section-title { font-size: clamp(26px, 3vw, 38px); color: var(--primary); margin-bottom: 12px; }
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .practice-card {
+      background: var(--white);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+      transition: transform .25s, box-shadow .25s;
+      cursor: pointer;
+    }
+    .practice-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,.14); }
+    .practice-card img { width: 100%; height: 200px; object-fit: cover; }
+    .practice-card-body {
+      padding: 24px 20px;
+      background: var(--primary);
+    }
+    .practice-card-body h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .practice-card-body::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 3px;
+      background: var(--accent);
+      margin-top: 12px;
+    }
+
+    /* ── Values / Differentiators ── */
+    .values { padding: 96px 0; background: var(--dark-bg); }
+    .values .section-header { text-align: center; margin-bottom: 64px; }
+    .values .section-label { color: var(--accent); }
+    .values .section-title { font-size: clamp(22px, 3vw, 36px); color: var(--white); }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    .value-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(200,160,74,.25);
+      border-radius: 4px;
+      padding: 40px 28px;
+      text-align: center;
+      transition: background .25s, border-color .25s;
+    }
+    .value-card:hover { background: rgba(200,160,74,.1); border-color: var(--accent); }
+    .value-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .value-icon svg { width: 28px; height: 28px; color: var(--white); }
+    .value-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .value-card p { font-size: 14px; line-height: 1.75; color: rgba(255,255,255,.7); }
+
+    /* ── Testimonials ── */
+    .testimonials { padding: 96px 0; background: var(--white); }
+    .testimonials .section-header { text-align: center; margin-bottom: 56px; }
+    .testimonials .section-title { font-size: clamp(24px, 3vw, 36px); color: var(--primary); }
+    .testi-card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--light-bg);
+      border-left: 5px solid var(--accent);
+      border-radius: 4px;
+      padding: 48px 52px;
+      position: relative;
+    }
+    .testi-card .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 120px;
+      line-height: 1;
+      color: var(--accent);
+      opacity: .25;
+      position: absolute;
+      top: 8px;
+      left: 24px;
+    }
+    .testi-card p {
+      font-size: 16px;
+      line-height: 1.85;
+      color: #333;
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 24px;
+    }
+    .testi-card .testi-author {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .testi-stars { color: var(--accent); font-size: 20px; margin-bottom: 12px; }
+
+    /* ── CTA Banner ── */
+    .cta-banner {
+      background: var(--accent);
+      padding: 72px 0;
+    }
+    .cta-banner .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .cta-banner h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--white);
+      max-width: 560px;
+      line-height: 1.2;
+    }
+    .cta-banner a {
+      background: var(--primary);
+      color: var(--white);
+      padding: 16px 40px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      transition: background .2s;
+    }
+    .cta-banner a:hover { background: #0d1a2e; }
+
+    /* ── Contact Form ── */
+    .contact { padding: 96px 0; background: var(--light-bg); }
+    .contact .container { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    .contact-info .section-title { font-size: clamp(24px, 3vw, 36px); color: var(--primary); margin-bottom: 16px; }
+    .contact-info p { font-size: 15px; line-height: 1.8; color: #555; margin-bottom: 28px; }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .contact-detail .icon {
+      width: 42px;
+      height: 42px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-detail .icon svg { width: 18px; height: 18px; color: var(--white); }
+    .contact-detail span { font-size: 15px; color: #333; line-height: 1.5; padding-top: 8px; }
+    .contact-form { background: var(--white); padding: 48px 40px; border-radius: 4px; box-shadow: 0 8px 32px rgba(0,0,0,.08); }
+    .contact-form h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 28px;
+      letter-spacing: 1px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 6px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #ddd;
+      border-radius: var(--radius);
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px;
+      color: #333;
+      transition: border-color .2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+    .form-group textarea { height: 120px; resize: vertical; }
+    .form-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s;
+      margin-top: 8px;
+    }
+    .form-submit:hover { background: var(--accent-dark); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--dark-bg);
+      padding: 64px 0 32px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand img { height: 48px; margin-bottom: 20px; filter: brightness(0) invert(1); }
+    .footer-brand p { font-size: 13px; color: rgba(255,255,255,.55); line-height: 1.7; }
+    .footer-col h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 13px; color: rgba(255,255,255,.6); transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 12px; color: rgba(255,255,255,.35); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .about .container,
+      .contact .container { grid-template-columns: 1fr; gap: 48px; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .practice-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .top-bar { display: none; }
+      .navbar .container { height: 64px; }
+      .navbar nav { display: none; }
+      .hero-content { padding: 60px 0; }
+      .values-grid { grid-template-columns: 1fr; }
+      .practice-grid { grid-template-columns: 1fr; }
+      .cta-banner .container { flex-direction: column; text-align: center; }
+      .footer-top { grid-template-columns: 1fr; }
+      .testi-card { padding: 36px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <a href="#">Available 24/7</a>
+      <a href="tel:6126624518" class="phone">&#9990; (612) 662-4518</a>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <div class="logo">
+        <a href="#">
+          <img src="https://imagestorage.kinsta.cloud/wp-content/uploads/2025/02/butwinickinjurylaw.png" alt="Butwinick Injury Law" />
+        </a>
+      </div>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Blog</a>
+        <a href="#">Reviews</a>
+        <a href="#">Locations</a>
+        <a href="#">Contact</a>
+        <a href="#contact" class="btn nav-cta">Free Consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-eyebrow">5-Star Personal Injury Lawyer</p>
+        <h1>YOUR INJURY<br /><span>OUR FIGHT</span></h1>
+        <p>Serving injured Minnesotans with dedicated, results-driven legal representation. You deserve more than lip service — you deserve results.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-accent">Schedule a Free Consultation</a>
+          <a href="tel:6126624518" class="btn btn-outline">&#9990; (612) 662-4518</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accolades Bar -->
+  <section class="accolades">
+    <div class="container">
+      <img src="https://imagestorage.kinsta.cloud/wp-content/uploads/2025/02/butwinickinjurylaw-1.png" alt="Award 1" />
+      <img src="https://imagestorage.kinsta.cloud/wp-content/uploads/2025/02/butwinickinjurylaw-2.png" alt="Award 2" />
+      <img src="https://imagestorage.kinsta.cloud/wp-content/uploads/2025/02/butwinickinjurylaw-3.png" alt="Award 3" />
+      <img src="https://imagestorage.kinsta.cloud/wp-content/uploads/2025/02/butwinickinjurylaw-4.png" alt="Award 4" />
+      <img src="https://imagestorage.kinsta.cloud/wp-content/uploads/2025/02/butwinickinjurylaw-5.png" alt="Award 5" />
+    </div>
+  </section>
+
+  <!-- About / Two-Column -->
+  <section class="about">
+    <div class="container">
+      <div class="about-img">
+        <img src="https://imagestorage.kinsta.cloud/wp-content/uploads/2026/06/sebastian-pichler-bAQH53VquTc-unsplash-scaled.jpg" alt="Butwinick Injury Law" />
+      </div>
+      <div class="about-text">
+        <p class="section-label">Minnesota Personal Injury Lawyer</p>
+        <h2 class="section-title">PUT 25+ YEARS OF EXPERIENCE ON YOUR SIDE</h2>
+        <h3>Dedicated. Experienced. Results-Driven.</h3>
+        <p>Has your life been put in danger or turned upside down as a result of another person's negligence? Your serious and unexpected injury should not be ignored. Butwinick Injury Law can offer you the results-oriented legal counsel you need anywhere in the state of Minnesota. To us, taking on a case is not about "lip service."</p>
+        <p>It is about being available to our clients in their time of need. It is about combining our unique experience and legal knowledge to get exceptional results so our clients feel personally supported during a difficult and emotional time. We are proud of our reputation in the local community and pride ourselves on being equipped, prepared, and determined to help you pursue your maximum compensation.</p>
+        <a href="#contact" class="btn">Schedule a Free Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practice Areas -->
+  <section class="practice">
+    <div class="section-header">
+      <p class="section-label">What We Handle</p>
+      <h2 class="section-title" style="color: var(--primary); font-size: clamp(26px,3vw,38px);">AREAS OF PRACTICE</h2>
+    </div>
+    <div class="container">
+      <div class="practice-grid">
+        <div class="practice-card">
+          <img src="https://imagestorage.kinsta.cloud/wp-content/uploads/2026/06/image-1.png" alt="Auto Accidents" />
+          <div class="practice-card-body"><h3>Auto Accidents</h3></div>
+        </div>
+        <div class="practice-card">
+          <img src="https://imagestorage.kinsta.cloud/wp-content/uploads/2026/06/image.jpg" alt="Catastrophic Injuries" />
+          <div class="practice-card-body"><h3>Catastrophic Injuries</h3></div>
+        </div>
+        <div class="practice-card">
+          <img src="https://imagestorage.kinsta.cloud/wp-content/uploads/2026/06/image-1.jpg" alt="Motorcycle Accidents" />
+          <div class="practice-card-body"><h3>Motorcycle Accidents</h3></div>
+        </div>
+        <div class="practice-card">
+          <img src="https://imagestorage.kinsta.cloud/wp-content/uploads/2026/06/image-2.jpg" alt="Premises Liability" />
+          <div class="practice-card-body"><h3>Premises Liability</h3></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values / Differentiators -->
+  <section class="values">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Why Choose Us</p>
+        <h2 class="section-title">SEE WHAT SETS US APART THEN EXPERIENCE<br />THE DIFFERENCE FOR YOURSELF</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+          <h3>Results</h3>
+          <p>Excellent history of getting large settlements and verdicts for our clients across Minnesota.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <h3>Reputation</h3>
+          <p>Attorney Butwinick is an appointed Minnesota No-Fault Arbitrator — trusted by peers and clients alike.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Full-Service</h3>
+          <p>We handle all aspects of a claim, including complex insurance issues, so you don't have to.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Client-Focused</h3>
+          <p>We only represent people — never insurance companies. Your interests always come first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Client Reviews</p>
+        <h2 class="section-title">CLIENT TESTIMONIALS</h2>
+      </div>
+      <div class="testi-card">
+        <span class="quote-mark">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p>"HE AND HIS STAFF ARE AMAZING THANKS SO MUCH" — Bob is not only a good lawyer he's also an awesome man that not only made me feel like I was his only client, very professional and down to earth, always got back to me and kept me updated. He and his staff are amazing, thanks so much.</p>
+        <span class="testi-author">— Mike P.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Ready to Fight for the Compensation You Deserve?</h2>
+      <a href="#contact">Schedule a Free Consultation</a>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-info">
+        <p class="section-label">Get In Touch</p>
+        <h2 class="section-title" style="color:var(--primary);font-size:clamp(24px,3vw,36px);margin-bottom:16px;">REQUEST A FREE CONSULTATION</h2>
+        <p>Don't navigate the legal process alone. Our team is available 24/7 to discuss your case and explain your options at no cost to you.</p>
+        <div class="contact-detail">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <span>(612) 662-4518</span>
+        </div>
+        <div class="contact-detail">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <span>11670 Fountains Dr, Suite 227<br />Maple Grove, MN</span>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Schedule Your Free Consultation</h3>
+        <form>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="(000) 000-0000" />
+          </div>
+          <div class="form-group">
+            <label>Are You an Existing Client?</label>
+            <select>
+              <option value="">Select...</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us about your case..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Schedule a Free Consultation</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="https://imagestorage.kinsta.cloud/wp-content/uploads/2025/02/butwinickinjurylaw.png" alt="Butwinick Injury Law" />
+          <p>Serving injured Minnesotans with 25+ years of dedicated personal injury representation. Your fight is our fight.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Reviews</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Practice Areas</h4>
+          <ul>
+            <li><a href="#">Auto Accidents</a></li>
+            <li><a href="#">Catastrophic Injuries</a></li>
+            <li><a href="#">Motorcycle Accidents</a></li>
+            <li><a href="#">Premises Liability</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Butwinick Injury Law. All rights reserved.</p>
+        <p>11670 Fountains Dr, Suite 227, Maple Grove, MN &nbsp;|&nbsp; (612) 662-4518</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
